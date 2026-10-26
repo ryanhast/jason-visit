@@ -25,9 +25,9 @@ html,body{margin:0;height:100%;background:#0A0A0A}
 body{font-family:'IBM Plex Mono',monospace;color:var(--ink);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased}
 .app{height:100dvh;max-width:540px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg,var(--c0));transition:background .25s}
 .screen{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:40px 24px 20px;padding-top:max(40px,env(safe-area-inset-top))}
-.screen.cover-on{padding:0 0 76px;overflow:hidden}
+.screen.cover-on{padding:0;overflow:hidden}
 .app.cover-on{background:#F64914}
-.app.cover-on .nav{position:absolute;left:0;right:0;bottom:0;border-top:0;background:#F64914}
+.app.cover-on .nav{position:absolute;left:0;right:0;bottom:0;border-top:0;background:transparent}
 .hd{display:flex;justify-content:space-between;font-style:italic;letter-spacing:.14em;font-size:15px;font-weight:500;padding-bottom:8px;border-bottom:1.5px solid var(--ink);margin-bottom:20px}
 .row{display:grid;grid-template-columns:132px 1fr;column-gap:14px;row-gap:3px;padding-bottom:14px;border-bottom:1.5px dotted var(--ink);margin-bottom:14px}
 .n{font-style:italic;letter-spacing:.1em;text-transform:uppercase;font-weight:500}

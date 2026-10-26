@@ -21,7 +21,7 @@ body{font-family:'IBM Plex Mono',monospace;color:var(--ink);font-size:15px;line-
 .s{grid-column:2}
 .d{grid-column:1/-1;margin-top:6px;line-height:1.55}
 .stops{grid-column:1/-1;margin-top:6px;display:grid;grid-template-columns:132px 1fr;column-gap:14px;row-gap:5px}
-.cover{display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;height:100%;padding:24px 0 8px}
+.cover{display:flex;flex:1;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;position:relative;min-height:100%;padding:24px 0 8px}
 .big{font-family:'Syncopate',sans-serif;font-weight:700;font-size:clamp(28px,8.5vw,40px);letter-spacing:.2em;line-height:1}
 .ico{position:absolute;color:var(--ink)}
 .foot{font-size:11px;letter-spacing:.14em;font-style:italic;width:100%;display:flex;justify-content:space-between}
@@ -29,8 +29,6 @@ body{font-family:'IBM Plex Mono',monospace;color:var(--ink);font-size:15px;line-
 .nav{display:flex;gap:6px;padding:12px 24px;padding-bottom:max(12px,env(safe-area-inset-bottom));border-top:1.5px solid var(--ink)}
 .pill{flex:1;min-height:52px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:12px;font-weight:500;letter-spacing:.08em;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;border-radius:0}
 .pill[aria-current="true"]{background:var(--ink);color:#fff}
-.arrow{min-width:44px;min-height:52px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);font:inherit;font-size:20px;cursor:pointer;border-radius:0}
-.arrow:disabled{opacity:.3;cursor:default}
 section[hidden]{display:none}
 section[data-i]{flex:1 0 auto}
 @media (max-height:640px){.ico{display:none}}
@@ -41,7 +39,7 @@ section[data-i]{flex:1 0 auto}
 <div class="app" id="app">
 <main class="screen" id="screen">
 
-<section data-i="0" aria-label="Cover">
+<section data-i="0" aria-label="Cover" style="display:flex;flex-direction:column">
   <div class="cover">
     <div class="big">THE</div>
     <div class="big">NEW YORK</div>
@@ -112,7 +110,7 @@ section[data-i]{flex:1 0 auto}
   <div class="row"><span>Evening</span><span class="n">Dinner</span><span class="s">To book</span><span class="d">Last full night of the trip.</span></div>
 </section>
 
-<section data-i="5" aria-label="Monday" hidden style="display:none;flex-direction:column;min-height:100%">
+<section data-i="5" aria-label="Monday" hidden style="display:none;flex-direction:column">
   <div class="hd"><span>MONDAY</span><span>2</span><span>NOVEMBER</span><span>2026</span></div>
   <div class="row"><span>8:30 a.m.</span><span class="n">Breakfast</span><span class="s">Spot open</span></div>
   <div class="row"><span>9:30&ndash;11:00 a.m.</span><span class="n">Gym</span><span class="s">Last session of the trip.</span></div>
@@ -129,14 +127,12 @@ section[data-i]{flex:1 0 auto}
 
 </main>
 <nav class="nav" aria-label="Days">
-  <button class="arrow" type="button" id="prev" aria-label="Previous day">&larr;</button>
   <button class="pill" type="button" data-go="0"><span>NYC</span><span style="font-size:13px">&nbsp;</span></button>
   <button class="pill" type="button" data-go="1"><span>THU</span><span style="font-size:13px">29</span></button>
   <button class="pill" type="button" data-go="2"><span>FRI</span><span style="font-size:13px">30</span></button>
   <button class="pill" type="button" data-go="3"><span>SAT</span><span style="font-size:13px">31</span></button>
   <button class="pill" type="button" data-go="4"><span>SUN</span><span style="font-size:13px">1</span></button>
   <button class="pill" type="button" data-go="5"><span>MON</span><span style="font-size:13px">2</span></button>
-  <button class="arrow" type="button" id="next" aria-label="Next day">&rarr;</button>
 </nav>
 </div>
 <script>
@@ -145,23 +141,19 @@ section[data-i]{flex:1 0 auto}
   var sections=[].slice.call(document.querySelectorAll('section[data-i]'));
   var pills=[].slice.call(document.querySelectorAll('.pill'));
   var app=document.getElementById('app'),screen=document.getElementById('screen');
-  var prev=document.getElementById('prev'),next=document.getElementById('next');
   var i=0,n=sections.length;
   function show(k){
     i=Math.max(0,Math.min(n-1,k));
     sections.forEach(function(s,j){
       var on=j===i; s.hidden=!on;
-      s.style.display=on?(j===5?'flex':'block'):'none';
+      s.style.display=on?((j===5||j===0)?'flex':'block'):'none';
     });
     pills.forEach(function(p,j){p.setAttribute('aria-current',j===i?'true':'false');});
     app.style.setProperty('--bg',colors[i]);
-    prev.disabled=i===0; next.disabled=i===n-1;
     screen.scrollTop=0;
     try{location.hash=i?String(i):'';}catch(e){}
   }
   pills.forEach(function(p){p.addEventListener('click',function(){show(+p.dataset.go);});});
-  prev.addEventListener('click',function(){show(i-1);});
-  next.addEventListener('click',function(){show(i+1);});
   var x0=null;
   screen.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;},{passive:true});
   screen.addEventListener('touchend',function(e){
